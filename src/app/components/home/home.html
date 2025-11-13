@@ -1,0 +1,69 @@
+<div class="container">
+  <div class="d-flex justify-content-end">
+    @if (tipoAcao === Acao.Visualizacao) {
+    <button class="btn btn-primary" (click)="mudarTipoAcao(Acao.Adicao)">Nova Tarefa</button>
+    } @if (tipoAcao === Acao.Edicao) {
+    <button class="btn btn-success" (click)="editarTarefa()">Salvar</button>
+    } @if (tipoAcao === Acao.Adicao || tipoAcao === Acao.Edicao) { @if (tipoAcao === Acao.Edicao) {
+    &nbsp; }
+    <button class="btn btn-danger" (click)="mudarTipoAcao(Acao.Visualizacao)">Cancelar</button>
+    }
+  </div>
+  <form class="row mb-2" [formGroup]="formularioTarefa">
+    <div class="col-4">
+      <label for="idTarefa" class="form-label">ID</label>
+      <input type="text" id="idTarefa" class="form-control" formControlName="id" />
+    </div>
+    <div class="col-8">
+      <label for="nomeTarefa" class="form-label">Nome da Tarefa</label>
+      <input type="text" id="nomeTarefa" class="form-control" formControlName="nome" />
+    </div>
+    <div>
+      <label for="statusTarefa" class="form-label">Status</label>
+      <select id="statusTarefa" class="form-select" formControlName="status">
+        <option value></option>
+        <option value="pendente">Pendente</option>
+        <option value="concluido">Concluido</option>
+      </select>
+    </div>
+    <div class="mt-2">
+      @if (tipoAcao === Acao.Adicao) {
+      <button
+        type="submit"
+        class="btn btn-primary"
+        (click)="adicionarTarefa()"
+        [disabled]="!formularioTarefa.valid"
+      >
+        Adicionar
+      </button>
+      }
+    </div>
+  </form>
+  @if (tipoAcao === Acao.Visualizacao) {
+  <div>
+    <ul class="list-group">
+      @for (tarefa of listaDeTarefas; track tarefa.id) {
+      <li class="list-group-item d-flex gap-2 align-items-center">
+        <input
+          type="radio"
+          class="form-check-input"
+          [formControl]="tarefaSelecionada"
+          [value]="tarefa.id"
+        />
+        <span>
+          {{ tarefa.nome }}
+          <span class="d-block text-body-secondary">
+            {{ tarefa.status }}
+          </span>
+        </span>
+        <span class="d-block ms-5">
+          <button class="btn btn-danger" (click)="deletarTarefa(tarefa.id)">
+            <i class="bi bi-trash"></i>
+          </button>
+        </span>
+      </li>
+      }
+    </ul>
+  </div>
+  }
+</div>
